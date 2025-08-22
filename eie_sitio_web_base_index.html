@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Núcleo EIE — Estudios Interdisciplinarios sobre las Emociones</title>
+  <meta name="description" content="Núcleo de Estudios Interdisciplinarios sobre las Emociones (EIE) — Universidad San Sebastián, Chile." />
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuración de colores inspirada en research.yale.edu
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Lato', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'ui-serif', 'Georgia', 'serif']
+          },
+          colors: {
+            yale: {
+              50: '#f1f6fb',
+              100: '#e3edf7',
+              200: '#c1d7ee',
+              300: '#9abfe3',
+              400: '#5e99d2',
+              500: '#286DC0', // azul de realce/enlaces (inspirado en Yale link blue)
+              600: '#1f56a0',
+              700: '#17427c',
+              800: '#0f2d57',
+              900: '#00356B'  // Yale Blue principal
+            }
+          },
+          boxShadow: {
+            smooth: '0 10px 25px -10px rgba(0,0,0,0.25)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Correcciones menores de tipografía */
+    h1, h2, h3 { font-family: var(--tw-font-serif, Merriweather); }
+  </style>
+</head>
+<body class="bg-white text-neutral-800">
+  <!-- Header fijo (móvil) -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <button id="openSidebarBtn" class="p-2 rounded-xl border border-neutral-200" aria-label="Abrir menú de navegación">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+      <a href="#inicio" class="text-yale-900 font-serif text-lg font-bold">Núcleo EIE · USS</a>
+      <span class="w-8"></span>
+    </div>
+  </header>
+
+  <div class="max-w-7xl mx-auto lg:grid lg:grid-cols-[300px_1fr]">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-[85%] max-w-xs bg-yale-900 text-white shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out lg:translate-x-0 lg:static lg:shadow-none lg:w-auto">
+      <div class="h-full flex flex-col">
+        <div class="hidden lg:flex items-center gap-3 p-5 border-b border-white/10">
+          <div class="h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center">🧠</div>
+          <div>
+            <div class="font-serif text-xl font-bold leading-tight">Núcleo EIE</div>
+            <div class="text-white/70 text-sm">Universidad San Sebastián · Chile</div>
+          </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto px-5 py-4 space-y-1">
+          <a href="#inicio" class="block px-3 py-2 rounded-lg hover:bg-white/10">Inicio</a>
+          <a href="#miembros" class="block px-3 py-2 rounded-lg hover:bg-white/10">Miembros del grupo</a>
+          <a href="#subgrupos" class="block px-3 py-2 rounded-lg hover:bg-white/10">Subgrupos activos</a>
+          <a href="#proyectos" class="block px-3 py-2 rounded-lg hover:bg-white/10">Proyectos de investigación</a>
+          <a href="#publicaciones" class="block px-3 py-2 rounded-lg hover:bg-white/10">Publicaciones (últimos 5 años)</a>
+          <a href="#eventos" class="block px-3 py-2 rounded-lg hover:bg-white/10">Eventos académicos y de divulgación</a>
+          <a href="#pedagogicas" class="block px-3 py-2 rounded-lg hover:bg-white/10">Actividades pedagógicas</a>
+        </nav>
+
+        <div class="px-5 py-4 border-t border-white/10 text-sm">
+          <div class="text-white/80">Contacto</div>
+          <div class="text-white/60">Facultad de Psicología y Humanidades · USS</div>
+          <div class="text-white/60">Chile</div>
+          <!-- TODO: Agregar correo oficial -->
+        </div>
+      </div>
+
+      <!-- Botón cerrar (móvil) -->
+      <button id="closeSidebarBtn" class="absolute top-3 right-3 p-2 rounded-lg bg-white/10 hover:bg-white/20 lg:hidden" aria-label="Cerrar menú">
+        ✕
+      </button>
+    </aside>
+
+    <!-- Capa para cerrar sidebar en móvil -->
+    <div id="backdrop" class="fixed inset-0 bg-black/30 hidden lg:hidden"></div>
+
+    <!-- Contenido principal -->
+    <main class="px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
+      <!-- Hero / Inicio -->
+      <section id="inicio" class="relative mb-10">
+        <div class="rounded-3xl bg-gradient-to-br from-yale-900 to-yale-700 text-white p-8 md:p-12 shadow-smooth">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 text-xs tracking-widest uppercase text-white/80 mb-3">Universidad San Sebastián · Chile</span>
+            <h1 class="font-serif text-3xl md:text-5xl font-bold leading-tight">Núcleo de Estudios Interdisciplinarios sobre las Emociones (EIE)</h1>
+            <p class="mt-5 text-white/90 text-lg">El EIE fomenta la investigación colaborativa e interdisciplinaria sobre las emociones —psicológica, filosófica, social, biológica y cultural— generando conocimiento riguroso y aplicable para el mundo académico y la sociedad.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#miembros" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-yale-900 font-medium shadow hover:shadow-md transition">Conocer al equipo</a>
+              <a href="#eventos" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-yale-500/20 text-white border border-white/20 hover:bg-white/10 transition">Próximas actividades</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Director y miembros -->
+      <section id="miembros" class="scroll-mt-24 mb-14">
+        <header class="mb-6">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-yale-900">Miembros del grupo</h2>
+          <p class="text-neutral-600">Dirección, roles y afiliaciones institucionales.</p>
+        </header>
+
+        <!-- Director -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="md:col-span-3 p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <div>
+                <div class="text-xs uppercase tracking-widest text-yale-700">Dirección</div>
+                <h3 class="text-xl font-bold">Rafael Simian</h3>
+                <p class="text-neutral-600">Director del EIE — Universidad San Sebastián (USS), Instituto de Filosofía</p>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full bg-yale-100 text-yale-900 text-sm">Contacto: <span class="opacity-70">agregar correo</span></span>
+            </div>
+          </article>
+
+          <!-- Miembros -->
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Rafael Simian</h3>
+            <p class="text-neutral-600">Instituto de Filosofía, USS</p>
+          </article>
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Rodrigo José Illarraga</h3>
+            <p class="text-neutral-600">Departamento de Formación Integral, USS</p>
+          </article>
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Florencia Castro</h3>
+            <p class="text-neutral-600">Instituto de Filosofía, USS</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Subgrupos -->
+      <section id="subgrupos" class="scroll-mt-24 mb-14">
+        <header class="mb-6">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-yale-900">Subgrupos activos</h2>
+          <p class="text-neutral-600">Estructura flexible y autónoma con liderazgo por subgrupo.</p>
+        </header>
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Tarjeta de ejemplo -->
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">(Ejemplo) Filosofía de las Emociones</h3>
+            <p class="text-neutral-600">Líder: <span class="font-medium">por definir</span></p>
+            <ul class="mt-3 text-neutral-700 list-disc list-inside space-y-1">
+              <li>Seminarios quincenales</li>
+              <li>Grupo de lectura</li>
+              <li>Preparación de artículos</li>
+            </ul>
+          </article>
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">(Ejemplo) Psicología y Educación Emocional</h3>
+            <p class="text-neutral-600">Líder: <span class="font-medium">por definir</span></p>
+            <ul class="mt-3 text-neutral-700 list-disc list-inside space-y-1">
+              <li>Talleres y estudios empíricos</li>
+              <li>Vinculación escolar</li>
+            </ul>
+          </article>
+        </div>
+        <p class="mt-4 text-sm text-neutral-600">Añade o edita subgrupos duplicando estas tarjetas.</p>
+      </section>
+
+      <!-- Proyectos de investigación -->
+      <section id="proyectos" class="scroll-mt-24 mb-14">
+        <header class="mb-6">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-yale-900">Proyectos de investigación</h2>
+          <p class="text-neutral-600">Proyectos en curso y en formulación con colaboración interdisciplinaria.</p>
+        </header>
+        <div class="space-y-4">
+          <!-- Ejemplo de proyecto -->
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">(Ejemplo) Emociones y toma de decisiones colectivas</h3>
+            <p class="text-neutral-700">Estado: <span class="font-medium">en formulación</span> · Equipo: por definir</p>
+            <p class="mt-2 text-neutral-700">Descripción breve del objetivo, metodología y proyección de impacto.</p>
+          </article>
+        </div>
+        <p class="mt-4 text-sm text-neutral-600">Suma aquí tus proyectos reales. Mantén 4–6 líneas por proyecto.</p>
+      </section>
+
+      <!-- Publicaciones -->
+      <section id="publicaciones" class="scroll-mt-24 mb-14">
+        <header class="mb-6">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-yale-900">Publicaciones (últimos 5 años)</h2>
+          <p class="text-neutral-600">Individuales y colectivas asociadas al EIE.</p>
+        </header>
+
+        <div class="mb-4 flex flex-wrap gap-3 items-center">
+          <label class="text-sm text-neutral-600">Ordenar por:</label>
+          <button class="px-3 py-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-50 text-sm" onclick="sortPubs('anio')">Año</button>
+          <button class="px-3 py-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-50 text-sm" onclick="sortPubs('autor')">Autor</button>
+        </div>
+
+        <ol id="pubList" class="space-y-4 list-decimal pl-5">
+          <!-- Ejemplos -->
+          <li data-anio="2024" data-autor="Simian" class="bg-white p-4 rounded-xl border border-neutral-200 shadow-sm">
+            <div class="font-medium">Simian, R. (2024). <em>Título del artículo</em>. Revista X, 12(3), 1–20.</div>
+          </li>
+          <li data-anio="2023" data-autor="Illarraga" class="bg-white p-4 rounded-xl border border-neutral-200 shadow-sm">
+            <div class="font-medium">Illarraga, R. J. (2023). <em>Título del capítulo</em>. En Libro Y (pp. 45–60). Editorial Z.</div>
+          </li>
+          <li data-anio="2022" data-autor="Castro" class="bg-white p-4 rounded-xl border border-neutral-200 shadow-sm">
+            <div class="font-medium">Castro, F. (2022). <em>Título del artículo</em>. Revista A, 5(1), 77–99.</div>
+          </li>
+        </ol>
+        <p class="mt-4 text-sm text-neutral-600">Reemplaza los ejemplos por publicaciones reales. Usa el mismo formato y actualiza <code>data-anio</code> y <code>data-autor</code>.</p>
+      </section>
+
+      <!-- Eventos -->
+      <section id="eventos" class="scroll-mt-24 mb-14">
+        <header class="mb-6">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-yale-900">Eventos académicos y de divulgación</h2>
+          <p class="text-neutral-600">Congresos, workshops y charlas abiertas a la comunidad.</p>
+        </header>
+        <div class="grid md:grid-cols-2 gap-6">
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Congreso anual del EIE</h3>
+            <p class="text-neutral-700">Noviembre · USS Sede Valdivia</p>
+            <p class="mt-2 text-neutral-700">Encuentro para presentar avances de subgrupos y proyectos del Núcleo.</p>
+          </article>
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Workshop anual del EIE</h3>
+            <p class="text-neutral-700">Marzo · USS Sede Santiago de Chile</p>
+            <p class="mt-2 text-neutral-700">Jornada de trabajo colaborativo y planificación de publicaciones.</p>
+          </article>
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Charlas con autores y comunicadores</h3>
+            <p class="text-neutral-700">Dos sesiones al año, abiertas al público</p>
+            <p class="mt-2 text-neutral-700">Invitados sugeridos: Constanza Michelson, Manuel Ugalde, Tamara Tenenbaum.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Actividades pedagógicas -->
+      <section id="pedagogicas" class="scroll-mt-24 mb-14">
+        <header class="mb-6">
+          <h2 class="font-serif text-2xl md:text-3xl font-bold text-yale-900">Actividades pedagógicas</h2>
+          <p class="text-neutral-600">Diplomados, cursos y materiales formativos.</p>
+        </header>
+        <div class="space-y-4">
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Diplomado online en Estudios Interdisciplinarios sobre las Emociones</h3>
+            <p class="text-neutral-700">Duración: 1 año · Modalidad online</p>
+            <p class="mt-2 text-neutral-700">Dirigido a profesionales y estudiantes de diversas disciplinas interesados en un enfoque plural de las emociones.</p>
+          </article>
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Cursos para el Departamento de Formación Integral (pregrado)</h3>
+            <p class="text-neutral-700">Asignaturas transversales sobre alfabetización emocional y relevancia profesional.</p>
+          </article>
+          <article class="p-5 rounded-2xl border border-neutral-200 bg-white shadow-sm">
+            <h3 class="text-lg font-bold">Vinculación con el medio: talleres en escuelas</h3>
+            <p class="text-neutral-700">Talleres y charlas para adolescentes enfocados en alfabetización emocional y manejo de conflictos.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pie -->
+      <footer class="pt-8 mt-8 border-t border-neutral-200 text-sm text-neutral-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-medium text-neutral-800">Núcleo de Estudios Interdisciplinarios sobre las Emociones (EIE)</div>
+          <div>Facultad de Psicología y Humanidades · Universidad San Sebastián (USS), Chile</div>
+        </div>
+        <div class="text-right">
+          <a class="text-yale-900 underline-offset-2 hover:underline" href="#inicio">Volver arriba</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Lógica simple para abrir/cerrar el sidebar en móvil
+    const sidebar = document.getElementById('sidebar');
+    const openBtn = document.getElementById('openSidebarBtn');
+    const closeBtn = document.getElementById('closeSidebarBtn');
+    const backdrop = document.getElementById('backdrop');
+
+    function openSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    openBtn && openBtn.addEventListener('click', openSidebar);
+    closeBtn && closeBtn.addEventListener('click', closeSidebar);
+    backdrop && backdrop.addEventListener('click', closeSidebar);
+
+    // Ordenar publicaciones por data-anio o data-autor
+    function sortPubs(by) {
+      const list = document.getElementById('pubList');
+      const items = Array.from(list.querySelectorAll('li'));
+      items.sort((a, b) => {
+        if (by === 'anio') {
+          return Number(b.dataset.anio) - Number(a.dataset.anio); // descendente
+        }
+        if (by === 'autor') {
+          return a.dataset.autor.localeCompare(b.dataset.autor);
+        }
+        return 0;
+      });
+      items.forEach(li => list.appendChild(li));
+    }
+    window.sortPubs = sortPubs;
+  </script>
+</body>
+</html>
